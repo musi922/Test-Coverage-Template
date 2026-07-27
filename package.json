@@ -1,0 +1,57 @@
+{
+  "name": "ewe",
+  "version": "1.0.0",
+  "description": "CAP Service",
+  "repository": "tbd later",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4.7.0",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^10.0.4",
+    "@sap/xssec": "^4",
+    "express": "^4",
+    "hdb": "^0.19.12"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.1",
+    "@cap-js/sqlite": "^3.0.2",
+    "@sap/cds-dk": "^8",
+    "jest": "^30.4.2",
+    "jest-html-reporters": "^3.1.7"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "build": "mbt build",
+    "lint": "eslint .",  "test": "jest test/unit --watch --coverage",
+  "test:ci": "jest test/unit --forceExit",
+    "deploy": "cf deploy mta_archives/*.mtar -f"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "cds": {
+    "requires": {
+      "SUE_S4H": {
+        "kind": "odata-v2",
+        "model": "srv/external/SUE_S4H",
+        "credentials": {
+          "destination": "SUE",
+          "path": "/sap/opu/odata/sap/CDSALLVIEWS/"
+        }
+      },
+      "db": {
+        "kind": "sql"
+      },
+      "[production]": {
+        "db": {
+          "kind": "hana",
+          "deploy-format": "hdbtable"
+        },
+        "auth": "xsuaa"
+      }
+    }
+  }
+}
